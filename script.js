@@ -42,6 +42,17 @@ menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded'
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));
 const header=document.querySelector('[data-header]');addEventListener('scroll',()=>header?.classList.toggle('scrolled',scrollY>40),{passive:true});
 
+const encounters = document.querySelector('[data-encounters]');
+if (encounters) {
+  const people = Array.from(encounters.children);
+  const selection = [];
+  while (people.length && selection.length < 4) {
+    const index = Math.floor(Math.random() * people.length);
+    selection.push(people.splice(index, 1)[0]);
+  }
+  encounters.replaceChildren(...selection);
+}
+
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduced){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}else{
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
