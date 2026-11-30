@@ -1,0 +1,50 @@
+const gardenPages = {
+  "shousei": "shosei",
+  "hakuei": "garden-white",
+  "hiki": "garden-red",
+  "suiei": "garden-green",
+  "tasogare": "garden-dusk",
+  "yuuran": "garden-indigo"
+};
+const worlds = {
+  shousei:{name:'宵星',latin:'SHOSEI',num:'01',theme:'預ける',description:'今は抱えきれない思いや記憶を、ひととき預けることができる箱庭。忘れるためではなく、その記憶の抱え方を変えるための場所。',keywords:['記憶','預ける','図書館'],note:'星の図書館で、記憶を預ける。',color:'#89dce6',symbol:'✦'},
+  hakuei:{name:'白詠',latin:'HAKUEI',num:'02',theme:'祈る',description:'願いを抱えて女神へ祈り、その願いに伴う代償を示される箱庭。',keywords:['祈り','代償','女神'],note:'願いの重さを、女神の天秤が量る。',color:'#d7ddff',symbol:'☾'},
+  hiki:{name:'緋契',latin:'HIKI',num:'03',theme:'誓う',description:'自らの選択が生んだ咎と向き合い、何を傷つけたのか、これからどう生きるのかを誓う箱庭。',keywords:['咎','償い','誓い'],note:'過去を消すのではなく、その先をどう生きるかを決める。',color:'#ff6f91',symbol:'◇'},
+  suiei:{name:'翠影',latin:'SUIEI',num:'04',theme:'見つめる',description:'選ばなかった自分を見つめ、忘れていた夢や好きだったものに再び触れる箱庭。',keywords:['可能性','鏡','夢'],note:'今の自分の目で、その可能性をもう一度確かめる。',color:'#64d6a7',symbol:'◈'},
+  tasogare:{name:'黄昏',latin:'TASOGARE',num:'05',theme:'見送る',description:'残された者が、大切な人との最後のひと時を過ごし、別れを受け止める箱庭。',keywords:['別れ','見送る','心残り'],note:'残された者が、別れの支度をする。',color:'#ffc16f',symbol:'✧'},
+  yuuran:{name:'幽藍',latin:'YUURAN',num:'06',theme:'旅立つ',description:'二度と戻れない旅立ちを迎える者が、大切な人や場所と向き合う箱庭。',keywords:['旅立ち','別れ','蝋燭'],note:'これまで自分がいた世界に別れを告げ、その先へ向かう。',color:'#6c83ff',symbol:'◐'}
+};
+
+const panel=document.querySelector('#world-panel');
+const tabs=[...document.querySelectorAll('[data-world]')];
+function selectWorld(key,focus=false){
+  const w=worlds[key]; if(!w||!panel)return;
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.world===key)));
+  panel.style.setProperty('--world-color',w.color);
+  panel.className=`world-panel ${key}`;
+  panel.setAttribute('aria-labelledby',`tab-${key}`);
+  panel.querySelector('.world-symbol span').textContent=w.symbol;
+  panel.querySelector('.world-number').textContent=`HAKONIWA ${w.num}`;
+  panel.querySelector('[data-world-theme]').textContent=w.theme;
+  panel.querySelector('[data-world-name]').innerHTML=`${w.name} <small>${w.latin}</small>`;
+  panel.querySelector('[data-world-description]').textContent=w.description;
+  panel.querySelector('[data-world-keywords]').innerHTML=w.keywords.map(k=>`<span>${k}</span>`).join('');
+  panel.querySelector('[data-world-note]').textContent=w.note;
+  const link = panel.querySelector('[data-garden-link]');
+  link.href = gardenPages[key] + '.html';
+  link.textContent = w.name + 'を訪れる';
+  if(focus)panel.focus({preventScroll:true});
+}
+tabs.forEach(tab=>{tab.addEventListener('click',()=>selectWorld(tab.dataset.world));tab.addEventListener('keydown',e=>{const i=tabs.indexOf(tab);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus()}if(e.key==='Enter'||e.key===' '){e.preventDefault();selectWorld(tab.dataset.world,true)}})});
+
+const menu=document.querySelector('[data-menu]');const nav=document.querySelector('[data-nav]');
+menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));
+const header=document.querySelector('[data-header]');addEventListener('scroll',()=>header?.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}else{
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+selectWorld('shousei');
