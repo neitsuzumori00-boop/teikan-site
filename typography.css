@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap");
+
+:root {
+  --teikan-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --teikan-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+body {
+  font-family: var(--teikan-sans);
+  font-weight: 400;
+}
+
+body h1, body h2, body h3,
+body .hero h1, body .section h2,
+body .world-panel h3, body .story-card h3,
+body .character-card h3, body .experience-row h3,
+body .book h3, body .card h3,
+body .world-tabs span {
+  font-family: var(--teikan-serif);
+  font-weight: 400;
+}
+
+body button, body .eyebrow, body .label,
+body .records summary span, body .garden > a {
+  font-family: var(--teikan-sans);
+}
+
+body .button, body button {
+  font-weight: 500;
+}
