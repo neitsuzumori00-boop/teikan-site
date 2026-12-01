@@ -28,3 +28,11 @@ body .records summary span, body .garden > a {
 body .button, body button {
   font-weight: 500;
 }
+
+#arrival h2 {
+  margin-bottom: .5em;
+}
+
+#arrival .lead {
+  margin-top: 0;
+}
