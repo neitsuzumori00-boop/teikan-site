@@ -44,3 +44,17 @@
   background: url("assets/card-corner-v3.webp") center / contain no-repeat;
   pointer-events: none;
 }
+
+.world-panel [data-garden-link] {
+  color: var(--ink);
+  background: var(--world-color);
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--world-color) 96%, var(--ink)),
+    color-mix(in srgb, var(--world-color) 90%, var(--ink)));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--world-color) 16%, transparent);
+}
+
+.world-panel [data-garden-link]:focus-visible {
+  outline: 2px solid var(--world-color);
+  outline-offset: 3px;
+}
