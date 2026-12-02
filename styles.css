@@ -34,7 +34,7 @@
 
 .hero-orbit img{width:56%;height:auto;display:block;filter:drop-shadow(0 0 24px #7f8bea55)}
 
-.world-panel.shousei::before {
+.world-panel::before {
   content: "";
   position: absolute;
   top: 0;
