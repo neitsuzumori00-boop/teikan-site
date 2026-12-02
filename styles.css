@@ -29,3 +29,5 @@
 #places, [id].person, .section article[id] {scroll-margin-top:6rem}
 .character-card h3,.story-card h3 {font-size:clamp(1.25rem,1.7vw,1.6rem)}
 .about-copy,.character-copy,.story-card h3 + p {font-size:1rem;line-height:1.85}
+
+.world-symbol img{width:78%;height:auto;max-height:78%;object-fit:contain}

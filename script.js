@@ -23,7 +23,12 @@ function selectWorld(key,focus=false){
   panel.style.setProperty('--world-color',w.color);
   panel.className=`world-panel ${key}`;
   panel.setAttribute('aria-labelledby',`tab-${key}`);
-  panel.querySelector('.world-symbol span').textContent=w.symbol;
+  const symbol = panel.querySelector('.world-symbol span');
+  const logo = panel.querySelector('.world-symbol img');
+  const showLogo = key === 'shousei';
+  symbol.textContent = w.symbol;
+  symbol.hidden = showLogo;
+  logo.hidden = !showLogo;
   panel.querySelector('.world-number').textContent=`HAKONIWA ${w.num}`;
   panel.querySelector('[data-world-theme]').textContent=w.theme;
   panel.querySelector('[data-world-name]').innerHTML=`${w.name} <small>${w.latin}</small>`;
