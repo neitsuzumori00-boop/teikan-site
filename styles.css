@@ -33,3 +33,14 @@
 .world-symbol img{width:78%;height:auto;max-height:78%;object-fit:contain}
 
 .hero-orbit img{width:56%;height:auto;display:block;filter:drop-shadow(0 0 24px #7f8bea55)}
+
+.world-panel.shousei::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(40px, 8vw, 72px);
+  aspect-ratio: 1;
+  background: url("assets/card-corner.webp") center / contain no-repeat;
+  pointer-events: none;
+}
