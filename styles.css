@@ -34,11 +34,11 @@
 
 .hero-orbit {
   position: absolute;
-  top: 77%;
-  left: 79%;
-  width: min(86vw, 170svh);
+  top: 52%;
+  left: 73%;
+  width: min(50vw, 104svh);
   transform: translate(-50%, -50%);
-  opacity: 0.4;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -54,6 +54,7 @@
     bottom: -22vw;
     left: 84%;
     width: min(122vw, 680px);
+    opacity: 0.4;
     transform: translateX(-50%);
   }
 }
