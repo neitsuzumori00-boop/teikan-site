@@ -19,10 +19,18 @@
     #guidelines h3 {margin-top: 1.6rem; font-size: 1.05rem;}
     .credit-row {display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1rem;}
     #credit-text {user-select: all; -webkit-user-select: all;}
-    #copy-credit {min-width: 6em; width: auto; padding: .5em 1em; cursor: pointer; color: white;}
-    #copy-status {font-size: .85rem;}
-    #guidelines dl {display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem;}
-    #guidelines dd {margin: 0;}
+    #guidelines .copy-button {min-width: 5em; width: auto; padding: .5em 1em; cursor: pointer; color: white;}
+    .copy-status {font-size: .85rem;}
+    #guidelines dl {display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;}
+    #guidelines dd {margin: 0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;}
+    #guidelines dd button {margin-left:auto;}
+    #guidelines dd .copy-status:not(:empty) {flex-basis:100%; text-align:right;}
+    #guidelines dt {user-select:all; -webkit-user-select:all;}
+    @media (max-width: 620px) {
+      #guidelines dl {display:block;}
+      #guidelines dt {margin-top:1rem;}
+      #guidelines dd {font-size:.88rem;}
+    }
   </style>
 </head>
 <body>
@@ -166,14 +174,14 @@
       <h3>クレジット・投稿タグ</h3>
       <div class="credit-row">
         <span id="credit-text">原作：綴環（ていかん）／綴森ねい</span>
-        <button class="button button-primary" type="button" id="copy-credit">コピー</button>
-        <span role="status" id="copy-status"></span>
+        <button class="button button-primary copy-button" type="button" data-copy="credit-text">コピー</button>
+        <span role="status" class="copy-status"></span>
       </div>
       <p>全年齢向け作品のSNS投稿では、次のタグをクレジットの代わりに使えます。公式情報は #綴環 でお知らせします。</p>
       <dl>
-        <dt>#綴環_FA</dt><dd>公式キャラクターのファンアート</dd>
-        <dt>#綴環_住民録</dt><dd>オリジナルキャラクターの紹介</dd>
-        <dt>#綴環_創作</dt><dd>漫画・小説などの創作作品</dd>
+        <dt id="tag-0">#綴環_FA</dt><dd>公式キャラクターのファンアート<button type="button" class="button copy-button" style="color:inherit" data-copy="tag-0" aria-label="#綴環_FAをコピー">コピー</button><span role="status" class="copy-status"></span></dd>
+        <dt id="tag-1">#綴環_住民録</dt><dd>オリジナルキャラクターの紹介<button type="button" class="button copy-button" style="color:inherit" data-copy="tag-1" aria-label="#綴環_住民録をコピー">コピー</button><span role="status" class="copy-status"></span></dd>
+        <dt id="tag-2">#綴環_創作</dt><dd>漫画・小説などの創作作品<button type="button" class="button copy-button" style="color:inherit" data-copy="tag-2" aria-label="#綴環_創作をコピー">コピー</button><span role="status" class="copy-status"></span></dd>
       </dl>
     </section>
 
@@ -190,16 +198,19 @@
     <div class="footer-meta"><p>Created by 綴森ねい</p><p>© Tsuzumori Nei</p></div>
   </footer>
   <script>
-    document.getElementById('copy-credit').addEventListener('click', async () => {
-      const credit = document.getElementById('credit-text');
-      const message = document.getElementById('copy-status');
-      try {
-        await navigator.clipboard.writeText(credit.textContent);
-        message.textContent = 'コピーしました';
-      } catch {
-        window.getSelection()?.selectAllChildren(credit);
-        message.textContent = '原作表記を選択してコピーしてください';
-      }
+    document.querySelectorAll('#guidelines [data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copy);
+        const message = button.nextElementSibling;
+        document.querySelectorAll('.copy-status').forEach(status => status.textContent = '');
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          message.textContent = 'コピーしました';
+        } catch {
+          window.getSelection()?.selectAllChildren(target);
+          message.textContent = '選択した文字をコピーしてください';
+        }
+      });
     });
   </script>
 </body>
