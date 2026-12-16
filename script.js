@@ -7,12 +7,12 @@ const gardenPages = {
   "yuuran": "garden-indigo"
 };
 const worlds = {
-  shousei:{name:'宵星',latin:'SHOSEI',num:'01',theme:'預ける',description:'今は抱えきれない思いや記憶を、ひととき預けることができる箱庭。忘れるためではなく、その記憶の抱え方を変えるための場所。',keywords:['記憶','預ける','図書館'],note:'星の図書館で、記憶を預ける。',color:'#89dce6',logo:'shosei-symbol-color.webp'},
+  shousei:{name:'宵星',latin:'SHOSEI',num:'01',theme:'預ける',description:'人々の記憶が星となって輝く箱庭。星の図書館では、いつかまた触れたい記憶を星にして預けることができる。',keywords:['記憶','預ける','図書館'],note:'星の図書館で、記憶を預ける。',color:'#89dce6',logo:'shosei-symbol-color.webp'},
   hakuei:{name:'白詠',latin:'HAKUEI',num:'02',theme:'祈る',description:'願いを抱えて女神へ祈り、その願いに伴う代償を示される箱庭。',keywords:['祈り','代償','女神'],note:'願いの重さを、女神の天秤が量る。',color:'#d7ddff',logo:'hakuei-symbol-color.webp'},
-  hiki:{name:'緋契',latin:'HIKI',num:'03',theme:'誓う',description:'旅人が行き交い、古い品々が新たな持ち主を待つ箱庭。',keywords:['誓い','骨董品','街道'],note:'品物と誓いを交わし、旅へ。',color:'#ff6f91',logo:'hiki-symbol-color.webp'},
+  hiki:{name:'緋契',latin:'HIKEI',num:'03',theme:'誓う',description:'旅人が行き交い、古い品々が新たな持ち主を待つ箱庭。',keywords:['誓い','骨董品','街道'],note:'品物と誓いを交わし、旅へ。',color:'#ff6f91',logo:'hiki-symbol-color.webp'},
   suiei:{name:'翠影',latin:'SUIEI',num:'04',theme:'見つめる',description:'選ばなかった自分を見つめ、忘れていた夢や好きだったものに再び触れる箱庭。',keywords:['可能性','鏡','夢'],note:'今の自分の目で、その可能性をもう一度確かめる。',color:'#64d6a7',logo:'suiei-symbol-color.webp'},
   tasogare:{name:'黄昏',latin:'TASOGARE',num:'05',theme:'見送る',description:'残された者が、大切な人との最後のひと時を過ごし、別れを受け止める箱庭。',keywords:['別れ','見送る','心残り'],note:'残された者が、別れの支度をする。',color:'#ffc16f',logo:'tasogare-symbol-color.webp'},
-  yuuran:{name:'幽藍',latin:'YUURAN',num:'06',theme:'旅立つ',description:'二度と戻れない旅立ちを迎える者が、大切な人や場所と向き合う箱庭。',keywords:['旅立ち','別れ','蝋燭'],note:'これまで自分がいた世界に別れを告げ、その先へ向かう。',color:'#6c83ff',logo:'yuuran-symbol-color.webp'}
+  yuuran:{name:'幽藍',latin:'YURAN',num:'06',theme:'旅立つ',description:'二度と戻れない旅立ちを迎える者が、大切な人や場所と向き合う箱庭。',keywords:['旅立ち','別れ','蝋燭'],note:'これまで自分がいた世界に別れを告げ、その先へ向かう。',color:'#6c83ff',logo:'yuuran-symbol-color.webp'}
 };
 
 const panel=document.querySelector('#world-panel');
@@ -61,3 +61,32 @@ if(reduced){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('v
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 }
 selectWorld('shousei');
+
+const placeExplorer = document.querySelector('[data-place-explorer]');
+if (placeExplorer) {
+  const placeTabs = [...placeExplorer.querySelectorAll('[role="tab"]')];
+  function selectPlace(tab) {
+    for (const item of placeTabs) {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+
+  placeTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectPlace(tab));
+    tab.addEventListener('keydown', event => {
+      const offsets = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+      let next;
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = placeTabs.length - 1;
+      else if (Object.hasOwn(offsets, event.key)) {
+        next = (index + offsets[event.key] + placeTabs.length) % placeTabs.length;
+      } else return;
+      event.preventDefault();
+      selectPlace(placeTabs[next]);
+      placeTabs[next].focus();
+    });
+  });
+}

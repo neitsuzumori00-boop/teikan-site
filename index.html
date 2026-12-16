@@ -6,9 +6,43 @@
   <meta name="theme-color" content="#090a20">
   <meta name="description" content="綴森ねいによる一次創作IP『綴環』。見えないけれど、確かにそこにあったものを観測する世界。">
   <title>綴環 — TEIKAN</title>
-  <link rel="stylesheet" href="styles.css?v=original-emblem">
-  <script src="script.js?v=garden-symbols" defer></script>
-<link rel="stylesheet" href="typography.css"></head>
+  <meta property="og:image" content="https://raw.githubusercontent.com/neitsuzumori00-boop/teikan-site/f4a8cfb008e7b74c1e7abf4a1f7b8fe7d9755d13/assets/teikan-share-v2.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/neitsuzumori00-boop/teikan-site/f4a8cfb008e7b74c1e7abf4a1f7b8fe7d9755d13/assets/teikan-share-v2.webp">
+  <meta property="og:description" content="記憶を預ける、願いを捧げる、選ばなかった可能性を纏う。綴環は、六つの箱庭を巡り、好きな世界で自分のキャラクターや物語をつくって遊べる参加型創作プロジェクトです。">
+  <meta name="twitter:description" content="記憶を預ける、願いを捧げる、選ばなかった可能性を纏う。綴環は、六つの箱庭を巡り、好きな世界で自分のキャラクターや物語をつくって遊べる参加型創作プロジェクトです。">
+  <meta property="og:title" content="綴環〈TEIKAN〉公式サイト">
+  <meta name="twitter:title" content="綴環〈TEIKAN〉公式サイト">
+
+  <link rel="stylesheet" href="styles.css?v=place-tabs">
+  <script src="script.js?v=garden-names" defer></script>
+<link rel="stylesheet" href="typography.css"><style>
+    #guidelines {max-width: 52rem; line-height: 1.9;}
+    #guidelines p, #guidelines ul {margin: 1em 0 1.5em;}
+    #guidelines ul {padding-left: 1.4em;}
+    #guidelines li + li {margin-top: .65em;}
+    #guidelines details {border-bottom: 1px solid var(--line);}
+    #guidelines summary {padding: 1rem 0; cursor: pointer;}
+    #guidelines summary::marker, #guidelines dt, #guidelines h3 {color: #89dce6;}
+    #guidelines h3 {margin-top: 1.6rem; font-size: 1.05rem;}
+    .credit-row {display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1rem;}
+    #credit-text {user-select: all; -webkit-user-select: all;}
+    #guidelines .copy-button {min-width: 5em; width: auto; padding: .5em 1em; cursor: pointer; color: white;}
+    .copy-status {font-size: .85rem;}
+    #guidelines dl {display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;}
+    #guidelines dd {margin: 0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;}
+    #guidelines dd button {margin-left:auto;}
+    #guidelines dd .copy-status:not(:empty) {flex-basis:100%; text-align:right;}
+    #guidelines dt {user-select:all; -webkit-user-select:all;}
+    @media (max-width: 620px) {
+      #guidelines dl {display:block;}
+      #guidelines dt {margin-top:1rem;}
+      #guidelines dd {font-size:.88rem;}
+    }
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <div class="starfield" aria-hidden="true"></div>
@@ -25,7 +59,7 @@
       <a href="#about">綴環とは</a>
       <a href="#worlds">六つの箱庭</a>
       <a href="#guides">案内人</a>
-      <a href="#stories">物語</a>
+      <a href="#guidelines">創作ガイドライン</a>
     </nav>
   </header>
 
@@ -67,8 +101,8 @@
       </div>
     </section>
 
-    <section id="guides" class="section"><h2>綴環の案内人</h2><div class="character-grid"><article class="character-card luka reveal"><div class="portrait-placeholder"><span>録</span></div><div><p>綴環・記録</p><h3>ルカ</h3><small>LUCA</small><p class="character-copy">巡る世界と、そこで見つかったものを記す案内役。</p></div></article>
-<article class="character-card neve reveal"><div class="portrait-placeholder"><span>路</span></div><div><p>綴環・案内</p><h3>ネーヴェ</h3><small>NEVE</small><p class="character-copy">訪れた人と箱庭の入口をつなぐ案内役。</p></div></article></div></section>
+    <section id="guides" class="section"><h2>綴環の案内人</h2><div class="character-grid"><article class="character-card luka reveal"><div class="portrait-placeholder"><img src="assets/luca.webp" alt="" style="width:88%;height:auto;position:relative;z-index:1"></div><div><p>綴環・記録</p><h3>ルカ</h3><small>LUCA</small><p class="character-copy">巡る世界と、そこで見つかったものを記す案内役。</p></div></article>
+<article class="character-card neve reveal"><div class="portrait-placeholder"><img src="assets/neve.webp" alt="" style="width:84%;height:auto;position:relative;z-index:1"></div><div><p>綴環・案内</p><h3>ネーヴェ</h3><small>NEVE</small><p class="character-copy">訪れた人と箱庭の入口をつなぐ案内役。</p></div></article></div></section>
     <section id="worlds" class="section worlds-section">
       <div class="section-label reveal"><span>02</span> SIX HAKONIWA</div>
       <div class="worlds-intro reveal">
@@ -81,45 +115,102 @@
           <button role="tab" aria-selected="true" aria-controls="world-panel" id="tab-shousei" data-world="shousei" style="--world-color:#89dce6"><span>宵星</span><small>SHOSEI</small></button>
           <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-suiei" data-world="suiei" style="--world-color:#64d6a7"><span>翠影</span><small>SUIEI</small></button>
           <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-hakuei" data-world="hakuei" style="--world-color:#d7ddff"><span>白詠</span><small>HAKUEI</small></button>
-          <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-hiki" data-world="hiki" style="--world-color:#ff6f91"><span>緋契</span><small>HIKI</small></button>
+          <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-hiki" data-world="hiki" style="--world-color:#ff6f91"><span>緋契</span><small>HIKEI</small></button>
           <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-tasogare" data-world="tasogare" style="--world-color:#ffc16f"><span>黄昏</span><small>TASOGARE</small></button>
-          <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-yuuran" data-world="yuuran" style="--world-color:#6c83ff"><span>幽藍</span><small>YUURAN</small></button>
+          <button role="tab" aria-selected="false" aria-controls="world-panel" id="tab-yuuran" data-world="yuuran" style="--world-color:#6c83ff"><span>幽藍</span><small>YURAN</small></button>
         </div>
         <article id="world-panel" class="world-panel shousei" role="tabpanel" aria-labelledby="tab-shousei" tabindex="0">
           <div class="world-symbol" aria-hidden="true"><img src="assets/shosei-symbol-color.webp" width="2048" height="2048" alt=""></div>
           <div class="world-number">HAKONIWA 01</div>
           <p class="world-theme" data-world-theme>記憶を預ける</p>
           <h3 data-world-name>宵星 <small>SHOSEI</small></h3>
-          <p class="world-description" data-world-description>星降る夜の図書館。抱えきれなくなった記憶を、星としていったん預けることができる場所。</p>
+          <p class="world-description" data-world-description>人々の記憶が星となって輝く箱庭。星の図書館では、いつかまた触れたい記憶を星にして預けることができる。</p>
           <div class="world-keywords" data-world-keywords><span>記憶</span><span>星</span><span>図書館</span></div>
-          <p class="world-note" data-world-note>司書つむぎと、夢を渡る旅人ルフレが、この箱庭への入口になる。</p>
+          <p class="world-note" data-world-note>星の図書館で、記憶を預ける。</p>
           <a class="button button-primary" href="shosei.html" data-garden-link>宵星を訪れる</a>
         </article>
       </div>
-      <h2 id="places" style="margin-top:3rem">綴環のどこかで</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;margin-top:1rem;scroll-margin-top:6rem">
-        <article style="display:block;border:1px solid var(--line);padding-bottom:1rem"><h3 style="margin:1rem">夜想街</h3><span lang="en" style="margin:1rem">Coming soon</span></article>
-        <article style="display:block;border:1px solid var(--line);padding-bottom:1rem"><h3 style="margin:1rem">Cirque de la Lueur</h3><span lang="en" style="margin:1rem">Coming soon</span></article>
-      </div>
-    </section>
-
-    <section id="people" class="section guides-section"><div class="section-label reveal"><span>03</span> PEOPLE</div><h2>綴環で出会う人々</h2><div class="character-grid" data-encounters><article class="character-card tsumugi reveal"><div class="portrait-placeholder"><span>記</span></div><div><p>宵星・司書</p><h3>つむぎ</h3><small>TSUMUGI</small><p class="character-copy">星の図書館で、人々の記憶を預かる司書。</p></div></article>
-<article class="character-card rufure reveal"><div class="portrait-placeholder"><span>鏡</span></div><div><p>宵星・旅人</p><h3>ルフレ</h3><small>Reflet</small><p class="character-copy">宵星の箱庭を渡り歩き、夢の跡を辿る旅人。</p></div></article>
-<article class="character-card reveal"><div class="portrait-placeholder" aria-hidden="true"><span>舞</span></div><div><p>Cirque de la Lueur</p><h3>ソワ</h3><small>Soie</small><p class="character-copy">二本の布を伝い、舞台の空へ。</p></div></article>
-<article class="character-card reveal"><div class="portrait-placeholder" aria-hidden="true"><span>跳</span></div><div><p>Cirque de la Lueur</p><h3>レオン</h3><small>Leon</small><p class="character-copy">身ひとつで舞台を跳ぶ。</p></div></article></div></section>
-
-    <section id="stories" class="section stories-section">
-      <div class="section-label reveal"><span>04</span> STORIES</div>
-      <div class="stories-grid">
-        <div class="section-heading reveal"><p class="kicker">物語を読む</p><h2>誰かの記憶から、<br>世界がひらく。</h2><p>作品の多くは独立しています。読む順番に正解はありません。</p></div>
-        <div class="story-list">
-          <article class="story-card reveal"><div class="story-index">01</div><div><p>宵星の箱庭より</p><h3>忘れたい日の栞</h3><p>忘れたい一日の中に、手放したくない記憶を見つける、つむぎの短編。</p><a class="story-status" href="https://www.pixiv.net/novel/show.php?id=29507846">PIXIV 公開中</a></div></article>
-          <article class="story-card reveal"><div class="story-index">02</div><div><p>宵星の箱庭より</p><h3>ルフレ 短編第一話</h3><p>夢と夢のあわいを渡る旅人を通して、こぼれ落ちた星を観測する。</p><a class="story-status" href="https://www.pixiv.net/novel/show.php?id=29518131">PIXIV 公開中</a></div></article>
+      <h2 id="places" class="places-heading">綴環のどこかで</h2>
+      <div class="world-explorer place-explorer" data-place-explorer>
+        <div class="world-tabs" role="tablist" aria-label="訪れる場所を選ぶ">
+          <button type="button" role="tab" id="place-tab-yasogai" aria-controls="place-yasogai" aria-selected="true" tabindex="0" style="--world-color:#b8a9ef"><span>夜想街</span><small>YASOGAI</small></button>
+          <button type="button" role="tab" id="place-tab-cirque" aria-controls="place-cirque" aria-selected="false" tabindex="-1" style="--world-color:#ffc18e"><span>シルク・ドゥ・リュール</span><small>Cirque de la Lueur</small></button>
         </div>
+        <article id="place-yasogai" class="world-panel place-card" role="tabpanel" aria-labelledby="place-tab-yasogai" tabindex="0" style="--world-color:#b8a9ef">
+          <h3>夜想街</h3>
+          <p class="world-description">ルナ・ノワールとアルト・ヴェイルにゆかりのある街。</p>
+          <span class="button button-ghost" lang="en">Coming soon</span>
+        </article>
+        <article id="place-cirque" class="world-panel place-card" role="tabpanel" aria-labelledby="place-tab-cirque" tabindex="0" style="--world-color:#ffc18e" hidden>
+          <h3>シルク・ドゥ・リュール</h3>
+          <p class="place-subtitle" lang="fr">Cirque de la Lueur</p>
+          <p class="world-description">船で箱庭を巡るサーカス一座。ソワとレオンが舞台に立つ。</p>
+          <span class="button button-ghost" lang="en">Coming soon</span>
+        </article>
       </div>
     </section>
 
-    <section class="section gate-section" aria-labelledby="gate-title">
+    <section id="people" class="section guides-section"><div class="section-label reveal"><span>03</span> PEOPLE</div><h2>綴環で出会う人々</h2><div class="character-grid" data-encounters><article class="character-card tsumugi reveal"><div class="portrait-placeholder"><img src="assets/tsumugi-icon.webp" alt="" width="512" height="512" style="width:88%;height:auto;position:relative;z-index:1"></div><div><p>宵星・司書</p><h3>つむぎ</h3><small>Tsumugi</small><p class="character-copy">星の図書館〈ステラ・アーカイブ〉に勤める司書。<br>記憶保存学を専門とする研究者でもあり、記憶の星がどのように劣化し、どうすれば長く保存できるかを調べている。傷んだ星は、針と糸を用いて修復する。<br>物静かで思慮深く、ひとたび疑問を抱くと調べずにはいられない。</p></div></article>
+<article class="character-card rufure reveal"><div class="portrait-placeholder"><img src="assets/reflet-icon.webp" alt="" style="width:88%;height:auto;position:relative;z-index:1"></div><div><p>宵星・旅人</p><h3>ルフレ</h3><small>Reflet</small><p class="character-copy">夢を渡る旅人。宵星をふらりと歩き、時折、空から落ちた星を弓で打ち上げている。<br>使い道のわからない品を集めることもあり、その中にはありふれた生活道具も混じっている。<br>物事をさらりと受け止める性分で、人の誘いにも気負わず乗る。</p></div></article>
+<article class="character-card reveal"><div class="portrait-placeholder" aria-hidden="true"><img src="assets/soie-icon.webp" alt="" style="width:88%;height:auto;position:relative;z-index:1"></div><div><p>Cirque de la Lueur</p><h3>ソワ</h3><small>Soie</small><p class="character-copy">箱庭を巡るサーカス一座〈シルク・ドゥ・リュール〉の船で暮らす、18歳の少女。<br>エアリアルシルクでの演技を得意とし、舞台が動き出す空気に乗って、空中に自分の世界を広げていく。<br>大舞台の直前も気負わず、幕が下りればいつもの調子で仲間と話す、飾らない一面がある。</p></div></article>
+<article class="character-card reveal"><div class="portrait-placeholder" aria-hidden="true"><img src="assets/leon-icon.webp" alt="" style="width:88%;height:auto;position:relative;z-index:1"></div><div><p>Cirque de la Lueur</p><h3>レオン</h3><small>Leon</small><p class="character-copy">箱庭を巡るサーカス一座〈シルク・ドゥ・リュール〉の船で、仲間たちと暮らす地上演者。<br>フロアアクロバットでの演技を得意とし、軽やかな宙返りや跳躍で観客を沸かせる。<br>気さくで面倒見がよく、仲間の急な頼みごとに少し困った顔をしながらも、結局付き合ってくれる。</p></div></article></div></section>
+
+    <section class="section" id="guidelines" aria-labelledby="guidelines-title">
+      <div class="section-label"><span>04</span> GUIDELINES</div>
+      <h2 id="guidelines-title">創作ガイドライン</h2>
+      <p>好きな箱庭にあなたのキャラクターを住まわせたり、そこでの暮らしを物語にしたり。自由な発想で綴環をお楽しみください。</p>
+      <details open>
+        <summary>創作と交流について</summary>
+        <p>綴環の世界観や公式キャラクターを使った作品は、二次創作としてお楽しみいただけます。独自の土地や文化、人物の追加も歓迎します。公式設定と区別し、ご自身の解釈をほかの方に強要しないでください。</p>
+        <p>綴環の世界観を使って創作したオリジナルキャラクターや、作品のうち制作者が独自に創作した表現の著作権は、制作者に帰属します。綴環の世界観を使ったことを理由に、その権利が綴環の運営者（綴森ねい）に移ることはありません。</p>
+        <p>公式キャラクターとの出会いや友人関係も自由に描けます。恋愛・婚姻・家族関係などを描く際は、ほかの方の解釈にもご配慮ください。</p>
+      </details>
+      <details>
+        <summary>有償頒布・制作依頼・配信について</summary>
+        <p>個人の方は、以下の活動について原作者への事前申請・報告は不要です。</p>
+        <h3>紙の同人誌</h3>
+        <p>有償頒布できるのは、頒布者が印刷・製本にかかる費用を負担して制作した漫画・小説の紙の冊子（コピー本を含む）に限ります。趣味の範囲で、印刷費・製本費などの実費回収を目的として、即売会・自家通販・同人書店への委託で頒布できます。グッズ、画集、設定資料集、電子書籍、その他のデータの販売は禁止します。</p>
+        <p>コンビニ等のプリントサービスに作品データを登録し、印刷用の番号・パスワード・QRコード等を公開して、不特定多数の人が各自で印刷できるようにする頒布は、有償・無償を問わず禁止します。</p>
+        <h3>有償制作依頼</h3>
+        <p>下記のクレジットを表記のうえ、ファンの方が第三者に制作を有償で依頼することも、クリエイターの方が依頼を受けることもできます。依頼者によるSNS投稿、制作者による実績公開・ポートフォリオ掲載も可能です。双方で取り決めた公開条件を守り、それぞれの公開先にクレジットをご記載ください。</p>
+        <p>対象の公式キャラクターは、つむぎ・ルフレ・ソワ・レオンの4人です。ご自身のオリジナルキャラクターの制作依頼も可能です。</p>
+        <h3>配信</h3>
+        <p>個人勢・事務所所属を問わず、綴環の紹介や考察、二次創作の制作過程、綴環TRPGのプレイを配信できます。広告収益・投げ銭も認めます。概要欄などにクレジットをご記載ください。</p>
+        <p>企業・法人による利用は、事前に綴森ねいへお問い合わせください。上記以外の営利目的での利用は禁止します。</p>
+      </details>
+      <details>
+        <summary>禁止事項と表現上のお願い</summary>
+        <ul>
+          <li>公式・公認と誤認させる表現</li>
+          <li>公式イラスト・ロゴ・文章などの無断使用、転載、加工、再配布、自作発言。切り抜きやアイコン・ヘッダー・グッズへの転用も含みます。</li>
+          <li>綴環や箱庭を出身地・活動拠点とするライバー活動、公式キャラクターのなりきり配信</li>
+          <li>綴環を利用した事務所・団体の設立や運営、宣伝、所属者の募集、事務所主催の企画、有料イベント</li>
+          <li>公式キャラクターの死亡描写（IFを含む）、身体欠損の描写、猟奇的・残虐な表現</li>
+          <li>公式著作物の生成AIへの入力・学習利用・出力。オリジナルキャラクターを含め、生成AIで出力したイラスト・小説・漫画などの関連作品の公開・頒布も禁止します。</li>
+          <li>現実の政治・宗教活動や反社会的活動への利用、第三者の権利侵害、誹謗中傷、差別、嫌がらせ、公序良俗に反する行為</li>
+        </ul>
+        <p>成人向け作品は成人のキャラクターに限り、年齢制限を設定して全年齢向け作品と分けて公開してください。下記のタグは使わず、文章でクレジットをご記載ください。</p>
+      </details>
+      <details>
+        <summary>作品のご紹介とその他のご案内</summary>
+        <p>公式サイト・公式配信・イベントなどで作品をご紹介する際は、事前に制作者の方へ許可をいただきます。SNSのリポスト・引用機能での紹介を除きます。</p>
+        <p>創作活動に伴い生じたトラブルについて、原作者は責任を負いかねます。本ガイドラインは活動状況に応じて変更する場合があります。</p>
+      </details>
+      <h3>クレジット・投稿タグ</h3>
+      <div class="credit-row">
+        <span id="credit-text">原作：綴環（ていかん）／綴森ねい</span>
+        <button class="button button-primary copy-button" type="button" data-copy="credit-text">コピー</button>
+        <span role="status" class="copy-status"></span>
+      </div>
+      <p>全年齢向け作品のSNS投稿では、次のタグをクレジットの代わりに使えます。公式情報は #綴環 でお知らせします。</p>
+      <dl>
+        <dt id="tag-0">#綴環_FA</dt><dd>公式キャラクターのファンアート<button type="button" class="button button-primary copy-button" data-copy="tag-0" aria-label="#綴環_FAをコピー">コピー</button><span role="status" class="copy-status"></span></dd>
+        <dt id="tag-1">#綴環_住民録</dt><dd>オリジナルキャラクターの紹介<button type="button" class="button button-primary copy-button" data-copy="tag-1" aria-label="#綴環_住民録をコピー">コピー</button><span role="status" class="copy-status"></span></dd>
+        <dt id="tag-2">#綴環_創作</dt><dd>漫画・小説などの創作作品<button type="button" class="button button-primary copy-button" data-copy="tag-2" aria-label="#綴環_創作をコピー">コピー</button><span role="status" class="copy-status"></span></dd>
+      </dl>
+    </section>
+
+    <section class="section gate-section" aria-labelledby="gate-title" hidden style="display:none">
       <div class="gate-card reveal">
         <div class="ticket-mark" aria-hidden="true"><span>✦</span></div>
         <div><p class="kicker">ADMISSION</p><h2 id="gate-title">もう一歩、内側へ。</h2><p>入環証を持つ人のための、限定観測記録。</p></div>
@@ -128,8 +219,24 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i></span><div><b>綴環</b><small>ORIGINAL FANTASY PROJECT “TEIKAN”</small></div></div>
-    <div class="footer-meta"><p>Created by 綴森ねい</p><p>© Tsuzumori Nei</p></div>
+    <div class="footer-brand"><img src="assets/teikan-symbol.webp" width="44" height="44" alt=""><div><b>綴環</b><small>ORIGINAL FANTASY PROJECT “TEIKAN”</small></div></div>
+    <div class="footer-meta"><p><a href="https://x.com/nei_tsuzumori" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:.65rem 0;text-decoration:underline;text-underline-offset:.3em">原作者・綴森ねいのX ↗</a></p><p>© Tsuzumori Nei</p></div>
   </footer>
+  <script>
+    document.querySelectorAll('#guidelines [data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copy);
+        const message = button.nextElementSibling;
+        document.querySelectorAll('.copy-status').forEach(status => status.textContent = '');
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          message.textContent = 'コピーしました';
+        } catch {
+          window.getSelection()?.selectAllChildren(target);
+          message.textContent = '選択した文字をコピーしてください';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
