@@ -82,3 +82,37 @@
   outline: 2px solid var(--world-color);
   outline-offset: 3px;
 }
+
+.places-heading {
+  margin-top: 3rem;
+  scroll-margin-top: 6rem;
+}
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.world-panel.place-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: auto;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+}
+.place-card h3 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+.place-subtitle {
+  margin: -.5rem 0 .65rem;
+  color: var(--muted);
+}
+.place-card .button {
+  position: relative;
+  margin-top: auto;
+}
+@media (max-width: 600px) {
+  .place-grid { grid-template-columns: minmax(0, 1fr); }
+}
