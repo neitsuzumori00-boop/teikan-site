@@ -36,3 +36,7 @@ body .button, body button {
 #arrival .lead {
   margin-top: 0;
 }
+
+@media (max-width: 700px) {
+  a.garden-return { font-size: .875rem; }
+}
