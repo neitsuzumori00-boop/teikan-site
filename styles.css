@@ -127,6 +127,13 @@
     flex-direction: row;
   }
   .place-explorer .world-tabs button {
-    min-width: min(10rem, 48%);
+    flex: 0 0 50%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .place-explorer .world-tabs span {
+    font-size: clamp(.95rem, 3.4vw, 1.15rem);
+    letter-spacing: .04em;
   }
 }
