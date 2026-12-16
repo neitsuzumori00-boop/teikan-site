@@ -61,3 +61,32 @@ if(reduced){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('v
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 }
 selectWorld('shousei');
+
+const placeExplorer = document.querySelector('[data-place-explorer]');
+if (placeExplorer) {
+  const placeTabs = [...placeExplorer.querySelectorAll('[role="tab"]')];
+  function selectPlace(tab) {
+    for (const item of placeTabs) {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+
+  placeTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectPlace(tab));
+    tab.addEventListener('keydown', event => {
+      const offsets = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+      let next;
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = placeTabs.length - 1;
+      else if (Object.hasOwn(offsets, event.key)) {
+        next = (index + offsets[event.key] + placeTabs.length) % placeTabs.length;
+      } else return;
+      event.preventDefault();
+      selectPlace(placeTabs[next]);
+      placeTabs[next].focus();
+    });
+  });
+}

@@ -16,8 +16,8 @@
   <meta property="og:title" content="綴環〈TEIKAN〉公式サイト">
   <meta name="twitter:title" content="綴環〈TEIKAN〉公式サイト">
 
-  <link rel="stylesheet" href="styles.css?v=corner-frame4">
-  <script src="script.js?v=shosei-1214" defer></script>
+  <link rel="stylesheet" href="styles.css?v=place-tabs">
+  <script src="script.js?v=place-tabs" defer></script>
 <link rel="stylesheet" href="typography.css"><style>
     #guidelines {max-width: 52rem; line-height: 1.9;}
     #guidelines p, #guidelines ul {margin: 1em 0 1.5em;}
@@ -131,13 +131,17 @@
         </article>
       </div>
       <h2 id="places" class="places-heading">綴環のどこかで</h2>
-      <div class="place-grid">
-        <article class="world-panel place-card" style="--world-color:#b8a9ef">
+      <div class="world-explorer place-explorer" data-place-explorer>
+        <div class="world-tabs" role="tablist" aria-label="訪れる場所を選ぶ">
+          <button type="button" role="tab" id="place-tab-yasogai" aria-controls="place-yasogai" aria-selected="true" tabindex="0" style="--world-color:#b8a9ef"><span>夜想街</span><small>YASOGAI</small></button>
+          <button type="button" role="tab" id="place-tab-cirque" aria-controls="place-cirque" aria-selected="false" tabindex="-1" style="--world-color:#ffc18e"><span>シルク・ドゥ・リュール</span><small>Cirque de la Lueur</small></button>
+        </div>
+        <article id="place-yasogai" class="world-panel place-card" role="tabpanel" aria-labelledby="place-tab-yasogai" tabindex="0" style="--world-color:#b8a9ef">
           <h3>夜想街</h3>
           <p class="world-description">ルナ・ノワールとアルト・ヴェイルにゆかりのある街。</p>
           <a class="button button-ghost" href="yasogai.html">夜想街を訪れる</a>
         </article>
-        <article class="world-panel place-card" style="--world-color:#ffc18e">
+        <article id="place-cirque" class="world-panel place-card" role="tabpanel" aria-labelledby="place-tab-cirque" tabindex="0" style="--world-color:#ffc18e" hidden>
           <h3>シルク・ドゥ・リュール</h3>
           <p class="place-subtitle" lang="fr">Cirque de la Lueur</p>
           <p class="world-description">船で箱庭を巡るサーカス一座。ソワとレオンが舞台に立つ。</p>

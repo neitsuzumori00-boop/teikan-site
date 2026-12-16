@@ -87,19 +87,12 @@
   margin-top: 3rem;
   scroll-margin-top: 6rem;
 }
-.place-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
 .world-panel.place-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-height: auto;
   padding: clamp(1.4rem, 4vw, 2.5rem);
-  border: 1px solid var(--line);
 }
 .place-card h3 {
   margin: 0 0 .65rem;
@@ -113,6 +106,27 @@
   position: relative;
   margin-top: auto;
 }
-@media (max-width: 600px) {
-  .place-grid { grid-template-columns: minmax(0, 1fr); }
+
+.place-explorer {
+  margin-top: 1rem;
+  min-height: 0;
+}
+.place-explorer .world-tabs button {
+  flex: 0 0 auto;
+}
+.place-explorer .world-tabs {
+  max-height: 17rem;
+  overflow: auto;
+}
+.place-explorer .place-card[hidden] {
+  display: none;
+}
+@media (max-width: 900px) {
+  .place-explorer .world-tabs {
+    display: flex;
+    flex-direction: row;
+  }
+  .place-explorer .world-tabs button {
+    min-width: min(10rem, 48%);
+  }
 }
