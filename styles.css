@@ -65,7 +65,7 @@
   right: 0;
   width: clamp(40px, 8vw, 72px);
   aspect-ratio: 1;
-  background: url("assets/card-corner-curved.webp") center / contain no-repeat;
+  background: url("assets/card-corner-frame4.webp") center / contain no-repeat;
   pointer-events: none;
 }
 
