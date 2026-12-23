@@ -1,3 +1,5 @@
+const isPublicSite = location.hostname === 'neitsuzumori00-boop.github.io';
+const publicGardens = new Set(['shousei', 'suiei']);
 const gardenPages = {
   "shousei": "shosei",
   "hakuei": "garden-white",
@@ -32,9 +34,22 @@ function selectWorld(key,focus=false){
   panel.querySelector('[data-world-description]').textContent=w.description;
   panel.querySelector('[data-world-keywords]').innerHTML=w.keywords.map(k=>`<span>${k}</span>`).join('');
   panel.querySelector('[data-world-note]').textContent=w.note;
-  const link = panel.querySelector('[data-garden-link]');
-  link.href = gardenPages[key] + '.html';
-  link.textContent = w.name + 'を訪れる';
+  const currentAction = panel.querySelector('[data-garden-link]');
+  if (isPublicSite && !publicGardens.has(key)) {
+    const status = document.createElement('span');
+    status.setAttribute('data-garden-link', '');
+    status.className = 'button button-ghost';
+    status.lang = 'en';
+    status.textContent = 'Coming soon';
+    currentAction.replaceWith(status);
+  } else {
+    const link = document.createElement('a');
+    link.setAttribute('data-garden-link', '');
+    link.className = 'button button-primary';
+    link.href = gardenPages[key] + '.html';
+    link.textContent = w.name + 'を訪れる';
+    currentAction.replaceWith(link);
+  }
   if(focus)panel.focus({preventScroll:true});
 }
 tabs.forEach(tab=>{tab.addEventListener('click',()=>selectWorld(tab.dataset.world));tab.addEventListener('keydown',e=>{const i=tabs.indexOf(tab);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus()}if(e.key==='Enter'||e.key===' '){e.preventDefault();selectWorld(tab.dataset.world,true)}})});
