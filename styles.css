@@ -206,3 +206,35 @@
   #top .hero-actions .button { width: auto; }
   #top .scroll-cue { display: none; }
 }
+
+/* Keep the anchor destination and its controls close together. */
+#worlds {
+  scroll-margin-top: 5rem;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+#worlds > .section-label {
+  margin-bottom: clamp(1rem, 2.8vw, 2rem);
+}
+#worlds > .worlds-intro {
+  margin-bottom: clamp(1rem, 2.8vw, 2rem);
+}
+#world-panel {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+#world-panel .world-theme {
+  margin-top: .85rem;
+}
+@media (max-width: 600px) {
+  #world-panel {
+    min-height: auto;
+  }
+  #world-panel .world-symbol {
+    top: 2.75rem;
+    width: clamp(52px, 15vw, 72px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  #world-panel h3 {
+    padding-inline-end: clamp(60px, 17vw, 80px);
+  }
+}
