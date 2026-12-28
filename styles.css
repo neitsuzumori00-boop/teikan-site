@@ -153,3 +153,56 @@
   #worlds .world-tabs [data-world] { grid-template-columns: 27px minmax(0, 1fr); gap: .5rem; padding: .6rem; }
   #worlds .garden-tab-copy > span:first-child { font-size: 1rem; }
 }
+
+/* Keep the opening copy and emblem in separate layout areas. */
+#top.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-content: center;
+}
+#top .hero-copy { width: 100%; grid-column: 1; grid-row: 1; }
+#top .hero-orbit {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  inset: auto;
+  transform: none;
+  justify-self: center;
+  width: min(100%, 29rem);
+  opacity: .55;
+}
+#top h1 {
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  line-height: 1.42;
+  margin: .65rem 0 1.25rem;
+}
+#top .hero-lead { line-height: 1.85; }
+#top .hero-actions { flex-wrap: wrap; margin-top: 1.65rem; }
+#top .hero-actions .button-ghost { border-color: var(--line); }
+#top .hero-actions .button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  #top.hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.15rem;
+    padding-top: clamp(5.5rem, 12vw, 7rem);
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+  }
+  #top .hero-copy { grid-column: 1; grid-row: 2; }
+  #top .hero-orbit {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: clamp(76px, 20vw, 136px);
+    opacity: .8;
+  }
+  #top h1 { font-size: clamp(1.55rem, 4.65vw, 2.55rem); }
+  #top .hero-actions { flex-direction: row; }
+  #top .hero-actions .button { width: auto; }
+  #top .scroll-cue { display: none; }
+}
