@@ -1,3 +1,5 @@
+const isPublicSite = location.hostname === 'neitsuzumori00-boop.github.io';
+const publicGardens = new Set(['shousei', 'suiei']);
 const gardenPages = {
   "shousei": "shosei",
   "hakuei": "garden-white",
@@ -17,6 +19,12 @@ const worlds = {
 
 const panel=document.querySelector('#world-panel');
 const tabs=[...document.querySelectorAll('[data-world]')];
+for (const tab of tabs) {
+  const published = publicGardens.has(tab.dataset.world);
+  const status = tab.querySelector('[data-garden-status]');
+  status.textContent = published ? '公開中' : '準備中';
+  status.classList.toggle('is-published', published);
+}
 function selectWorld(key,focus=false){
   const w=worlds[key]; if(!w||!panel)return;
   tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.world===key)));
@@ -32,9 +40,23 @@ function selectWorld(key,focus=false){
   panel.querySelector('[data-world-description]').textContent=w.description;
   panel.querySelector('[data-world-keywords]').innerHTML=w.keywords.map(k=>`<span>${k}</span>`).join('');
   panel.querySelector('[data-world-note]').textContent=w.note;
-  const link = panel.querySelector('[data-garden-link]');
-  link.href = gardenPages[key] + '.html';
-  link.textContent = w.name + 'を訪れる';
+  const currentAction = panel.querySelector('[data-garden-link]');
+  if (isPublicSite && !publicGardens.has(key)) {
+    const status = document.createElement('span');
+    status.setAttribute('data-garden-link', '');
+    status.className = 'button button-ghost';
+    status.lang = 'en';
+    status.textContent = 'Coming soon';
+    currentAction.replaceWith(status);
+  } else {
+    const link = document.createElement('a');
+    link.setAttribute('data-garden-link', '');
+    link.className = 'button button-primary';
+    link.href = gardenPages[key] + '.html';
+    link.textContent = w.name + 'を訪れる';
+    if (!publicGardens.has(key)) link.textContent = w.name + 'の開発版を見る';
+    currentAction.replaceWith(link);
+  }
   if(focus)panel.focus({preventScroll:true});
 }
 tabs.forEach(tab=>{tab.addEventListener('click',()=>selectWorld(tab.dataset.world));tab.addEventListener('keydown',e=>{const i=tabs.indexOf(tab);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus()}if(e.key==='Enter'||e.key===' '){e.preventDefault();selectWorld(tab.dataset.world,true)}})});
