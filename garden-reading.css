@@ -1,0 +1,63 @@
+.garden-shosei { --garden-accent: #89dce6; }
+.garden-suiei { --garden-accent: #8ad9b3; }
+.garden-hakuei { --garden-accent: #50466c; }
+.garden-hikei { --garden-accent: #f09bad; }
+.garden-tasogare { --garden-accent: #ffc16f; }
+.garden-yuran { --garden-accent: #adb7ff; }
+
+.garden-page main {
+  --garden-reading-width: 38em;
+  --garden-rule: var(--line);
+  --garden-rule: color-mix(in srgb, var(--garden-accent) 35%, var(--bg));
+}
+
+.garden-page main .section {
+  border-top: 1px solid var(--garden-rule);
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.garden-page main .section h2 {
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.4;
+  margin-block: .35em .75em;
+  overflow-wrap: anywhere;
+}
+
+.garden-page main .card h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.45;
+}
+
+.garden-page main .label,
+.garden-page main .eyebrow,
+.garden-page main .records summary span {
+  color: var(--garden-accent);
+}
+
+.garden-page main .section p:not(.label):not(.eyebrow) {
+  max-inline-size: var(--garden-reading-width);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.garden-page main .section .lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.garden-page main .card {
+  border-color: var(--garden-rule);
+}
+
+.garden-page main .records details {
+  border-bottom: 1px solid var(--garden-rule);
+}
+
+.garden-page main .records summary {
+  line-height: 1.55;
+}
+
+.garden-page main .records summary:focus-visible {
+  outline: 2px solid var(--garden-accent);
+  outline-offset: 4px;
+}
